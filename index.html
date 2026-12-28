@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LikeGoal LIVE — Widget de likes para OBS</title>
+  <title>ALVES OBS — Streaming Tools</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -129,14 +129,46 @@
     .footer { margin-top:24px;text-align:center;color:#64766b;font-size:10px; }
     @media(max-width:700px) { .layout{grid-template-columns:minmax(0,1fr)}.preview-wrap{position:static}.top{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between} }
     @media(max-width:480px) { .app{padding:22px 13px 35px}.panel{padding:17px}.grid-2{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.icon-picker{grid-template-columns:repeat(6,1fr)}.widget{padding-left:20px}.widget-count-row{gap:9px} }
+
+    /* ALVES OBS — monochrome, Apple-inspired workspace */
+    :root{--page:#08090b;--panel:#151619;--panel-2:#202125;--line:#303136;--text:#f5f5f7;--muted:#a1a1a8;--accent:#d7d7dc;--bar-bg:#34353a}
+    body{background:radial-gradient(ellipse at 50% -18%,#34363d 0%,#17181c 34%,#090a0c 72%);color:#f5f5f7}
+    .app{max-width:1240px;padding-top:30px}
+    .brand-mark{background:linear-gradient(145deg,#55565d,#222328);border:1px solid #66676d;box-shadow:0 8px 30px #0008}
+    .brand h1{font-size:20px;letter-spacing:1.1px;font-weight:850}
+    .brand p{letter-spacing:2.4px;font-size:9px;color:#a7a7ad;font-weight:700}
+    .panel,.control-card{background:linear-gradient(160deg,rgba(34,35,40,.94),rgba(19,20,24,.96));border:1px solid #37383e;box-shadow:0 18px 55px #0005;backdrop-filter:blur(22px)}
+    .panel-head p,.hint,.preview-note,.live-info span,.field label{color:#a7a8af}
+    .field input,.field select,.icon-option{background:#101115;border-color:#3a3b42;color:#f5f5f7}
+    .field input:focus,.field select:focus{border-color:#aeb0b8;box-shadow:0 0 0 3px #ffffff12}
+    .btn-primary{background:linear-gradient(135deg,#f1f1f3,#bfc0c6);color:#17181b;box-shadow:0 8px 24px #0005}
+    .btn-secondary{background:#292a30;border-color:#45464d;color:#f1f1f3}
+    .btn-ghost{border-color:#45464d;color:#c5c5ca}
+    .status-pill{border-color:#3b3c42;color:#b7b7bd;background:#17181c}
+    .stage{border:1px dashed #515259;background-color:#17181c;background-image:linear-gradient(45deg,#1c1d22 25%,transparent 25%,transparent 75%,#1c1d22 75%),linear-gradient(45deg,#1c1d22 25%,transparent 25%,transparent 75%,#1c1d22 75%);background-position:0 0,11px 11px;background-size:22px 22px}
+    .live-info{background:#111216;border-color:#35363c}
+    .theme-choice{background:#15161a;border-color:#3a3b42;color:#f5f5f7}
+    .theme-choice.active{border-color:#d0d0d5;box-shadow:0 0 0 2px #ffffff12}
+    .theme-choice small,.section-label{color:#a4a5ac}
+    .footer{color:#777980;letter-spacing:2.5px;font-weight:700;font-size:9px;margin-top:35px}
+    .vc-nav button{background:#191a1f;border-color:#393a41;color:#c6c6cc}
+    .vc-nav button.active{background:#e7e7ea;color:#17181b;border-color:#e7e7ea}
+    .vc-platform{background:#17181c;border-color:#3a3b42;color:#f3f3f5}
+    .vc-platform.active{background:#292a30;border-color:#bfc0c6}
+    .vc-total{background:#17181c;border-color:#44454c}
+    .vc-total strong{color:#f5f5f7}
+    .vc-note,.vc-meta span{color:#a7a8af}
+    .notice{background:#29251c;border-color:#5a503b;color:#e6d9b7}
+    @media(max-width:700px){.app{padding-top:22px}}
+
   </style>
 </head>
 <body>
   <main class="app controls-ui" id="app">
     <header class="top">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V4.8A2.8 2.8 0 0 1 9.8 2L13 9h5.3a2.2 2.2 0 0 1 2.16 2.63l-1.4 7A2.2 2.2 0 0 1 16.9 20H8.5A3.5 3.5 0 0 1 5 16.5V10h2Z" fill="white"/><path d="M2.5 10H5v10H2.5z" fill="white"/></svg></div>
-        <div><h1>LikeGoal <span style="color:#36ad78">LIVE</span></h1><p>Widget de likes para YouTube · OBS</p></div>
+        <div class="brand-mark" aria-hidden="true"><span style="font-size:23px;font-weight:900;color:#fff;letter-spacing:-2px">A</span></div>
+        <div><h1>ALVES OBS</h1><p>STREAMING TOOLS</p></div>
       </div>
       <div class="top-actions">
         <div class="status-pill"><i class="dot" id="statusDot"></i><span id="statusText">Aguardando configuração</span></div>
@@ -191,7 +223,7 @@
         </div>
       </aside>
     </div>
-    <div class="footer">LikeGoal LIVE · Widget independente para OBS</div>
+    <div class="footer">DESENVOLVIDO POR ALVES</div>
   </main>
 
   <div id="widgetOnly">
@@ -534,6 +566,6 @@
     }
   })();
   </script>
-  <script src="./viewer-counter.js?v=4"></script>
+  <script src="./viewer-counter.js?v=5"></script>
 </body>
 </html>
