@@ -26,7 +26,7 @@ function overlay(cfg){
  document.body.innerHTML="";document.body.style.cssText="margin:0;background:transparent;min-height:100vh";
  const root=document.createElement("div");root.className="vc-overlay";const wrap=document.createElement("div");wrap.className="vc-overlay-wrap";
  const bar=document.createElement("div");bar.className="vc-toolbar";const icons=document.createElement("div");icons.style.cssText="display:flex;align-items:center;gap:7px";
- platforms.forEach(p=>{const el=document.createElement("span");el.className="vc-brand "+p.id+((cfg.enabled&&cfg.enabled[p.id]===false)?" off":"");el.innerHTML=brand(p);icons.appendChild(el);});
+ platforms.filter(p=>!cfg.enabled||cfg.enabled[p.id]!==false).forEach(p=>{const el=document.createElement("span");el.className="vc-brand "+p.id;el.innerHTML=brand(p);icons.appendChild(el);});
  const num=document.createElement("strong");num.className="vc-number";num.textContent="—";bar.append(icons,num);wrap.appendChild(bar);root.appendChild(wrap);document.body.appendChild(root);
  const run=async()=>{let total=0;try{const list=cfg.mode==="total"?(cfg.channels||[]):[cfg.channel];for(const c of list){if(!c||!c.platform||(cfg.enabled&&cfg.enabled[c.platform]===false))continue;if(c.platform==="youtube"){const d=await fetchYT(c.input);if(d.isLive)total+=Number(d.concurrentViewers)||0;}}num.textContent=fmt(total);}catch(_){num.textContent="—";}setTimeout(run,30000);};run();
 }
