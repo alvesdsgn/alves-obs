@@ -54,7 +54,7 @@ function overlay(cfg){
  const theme=THEMES[cfg.theme||"pink"]||THEMES.pink;const root=document.createElement("div");root.className="vc-overlay";const wrap=document.createElement("div");wrap.className="vc-overlay-wrap";
  const bar=document.createElement("div");bar.className="vc-toolbar"+(cfg.mode==="total"?" vc-breakdown":"");bar.style.setProperty("--vc-bg",theme.bg);bar.style.setProperty("--vc-border",theme.border);
  const parts=document.createElement("div");parts.className="vc-breakdown-parts";
- const totalPart=document.createElement("div");totalPart.className="vc-breakdown-total";totalPart.innerHTML='<span class="vc-total-globe">◎</span><strong class="vc-number">—</strong>';
+ const totalPart=document.createElement("div");totalPart.className="vc-breakdown-total";totalPart.innerHTML='<span class="vc-total-globe">🌐</span><strong class="vc-number">—</strong>';
  const num=totalPart.querySelector("strong");
  if(cfg.mode==="total"){bar.append(parts,totalPart);}else{const icons=document.createElement("div");icons.style.cssText="display:flex;align-items:center;gap:7px";platforms.filter(p=>!cfg.enabled||cfg.enabled[p.id]!==false).forEach(p=>{const el=document.createElement("span");el.className="vc-brand "+p.id;el.innerHTML=brand(p);icons.appendChild(el);});bar.append(icons,num);}
  wrap.appendChild(bar);root.appendChild(wrap);document.body.appendChild(root);
