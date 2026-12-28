@@ -7,7 +7,7 @@ const platforms=[{id:"kick",name:"Kick",icon:"K",color:"#53d337"},{id:"twitch",n
 const params=new URLSearchParams(location.search), cfgParam=new URLSearchParams(location.hash.slice(1)).get("cfg");
 const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(_){return[]}}, save=v=>localStorage.setItem(STORE,JSON.stringify(v));
 const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(PREFS)||'{"kick":true,"twitch":true,"youtube":true,"theme":"pink"}')}catch(_){return{kick:true,twitch:true,youtube:true,theme:"pink"}}};
-const THEMES={pink:{accent:"#f51771",bg:"#ffffff",text:"#29232a",border:"rgba(255,255,255,.9)"},emerald:{accent:"#35c982",bg:"#102219",text:"#ffffff",border:"#35c982"},violet:{accent:"#a78bfa",bg:"#171225",text:"#ffffff",border:"#a78bfa"},ice:{accent:"#55c7f3",bg:"#10202b",text:"#ffffff",border:"#55c7f3"}};
+const THEMES={pink:{accent:"#f51771",bg:"rgba(12,17,16,.72)",text:"#ffffff",border:"#f51771"},emerald:{accent:"#35c982",bg:"#102219",text:"#ffffff",border:"#35c982"},violet:{accent:"#a78bfa",bg:"#171225",text:"#ffffff",border:"#a78bfa"},ice:{accent:"#55c7f3",bg:"#10202b",text:"#ffffff",border:"#55c7f3"}};
 let prefs=readPrefs();
 const savePrefs=()=>localStorage.setItem(PREFS,JSON.stringify(prefs));
 const style=document.createElement("style");
