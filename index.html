@@ -260,7 +260,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     }
     const THEMES = {
-      pink:{iconColor:"#f51771",barColor:"#f51771",textColor:"#ffffff"},
+      pink:{iconColor:"#f51771",barColor:"#f51771",textColor:"#29232a"},
       emerald:{iconColor:"#35c982",barColor:"#35c982",textColor:"#ffffff"},
       violet:{iconColor:"#a78bfa",barColor:"#a78bfa",textColor:"#ffffff"},
       ice:{iconColor:"#55c7f3",barColor:"#55c7f3",textColor:"#ffffff"}
@@ -279,7 +279,7 @@
       root.style.setProperty("--icon-color", settings.iconColor);
       root.style.setProperty("--bar-color", settings.barColor);
       root.style.setProperty("--widget-text", settings.textColor);
-      root.style.setProperty("--widget-bg", "transparent");
+      root.style.setProperty("--widget-bg", settings.theme==="pink" ? "rgba(255,255,255,.94)" : "transparent");
       root.style.setProperty("--count-size", `${settings.countSize}px`);
       root.style.setProperty("--icon-size", `${settings.iconSize}px`);
       root.style.setProperty("--radius", `${settings.cornerRadius}px`);
