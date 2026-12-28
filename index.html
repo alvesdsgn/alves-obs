@@ -88,6 +88,17 @@
     @keyframes goalCelebrate { 0%,100%{transform:scale(1)} 35%{transform:scale(1.035)} 65%{transform:scale(.99)} }
     @keyframes celebrationIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
     @keyframes confettiFloat { 0%,100%{transform:translateY(8px) rotate(-5deg)} 50%{transform:translateY(-8px) rotate(5deg)} }
+    .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .theme-choice{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border:1px solid #2b3b32;border-radius:13px;background:#0d1511;color:#f4f7f5;text-align:left;cursor:pointer}
+    .theme-choice.active{border-color:#35b879;box-shadow:0 0 0 2px #35b87922}
+    .theme-choice strong{font-size:11px}.theme-choice small{font-size:10px;color:#94a69b}
+    .theme-preview{width:100%;height:37px;border-radius:8px;display:flex;align-items:center;gap:6px;padding:8px}
+    .theme-preview i{width:22px;height:22px;border-radius:50%;background:var(--swatch-accent)}
+    .theme-preview b{height:7px;flex:1;border-radius:10px;background:var(--swatch-accent)}
+    .theme-preview.pink{background:#fff;--swatch-accent:#f51771}
+    .theme-preview.emerald{background:#102219;--swatch-accent:#35c982}
+    .theme-preview.violet{background:#171225;--swatch-accent:#a78bfa}
+    .theme-preview.ice{background:#10202b;--swatch-accent:#55c7f3}
     .control-card { margin-top:14px;padding:15px;border:1px solid #2a4034;border-radius:15px;background:linear-gradient(145deg,#17251d,#101813); }
     .control-card .section-label:first-child { margin-top:0; }
     .widget .widget-icon { position:static;transform:none;width:calc(var(--icon-size) * .72);height:calc(var(--icon-size) * .72);display:grid;place-items:center;color:var(--icon-color); }
@@ -143,18 +154,13 @@
           <div class="message" id="message" role="status"></div>
         </div>
         <div class="panel control-card">
-          <div class="panel-head"><div><h2>Aparência</h2><p>Personalize cores, fonte e dimensões do widget.</p></div></div>
-          <div class="grid-2">
-            <div class="field"><label for="fontFamily">Fonte</label><select id="fontFamily"><option value="Inter, sans-serif">Inter</option><option value="Roboto, sans-serif">Roboto</option><option value="Montserrat, sans-serif">Montserrat</option><option value="Oswald, sans-serif">Oswald</option><option value="Orbitron, sans-serif">Orbitron</option></select></div>
-            <div class="field"><label for="titleText">Texto superior</label><input id="titleText" type="text" maxlength="32" value="DEIXE O LIKE!"></div>
-            <div class="field"><label for="iconColor">Cor do ícone</label><input id="iconColor" type="color" value="#f51771"></div>
-            <div class="field"><label for="barColor">Cor da barra</label><input id="barColor" type="color" value="#f51771"></div>
-            <div class="field"><label for="textColor">Cor dos textos</label><input id="textColor" type="color" value="#ffffff"></div>
-            <div class="field"><label for="titleSize">Tamanho do texto superior <output id="titleSizeValue">13 px</output></label><input id="titleSize" type="range" min="9" max="28" value="13"></div>
-            <div class="field"><label for="countSize">Tamanho dos números</label><input id="countSize" type="range" min="22" max="58" value="36"></div>
-            <div class="field"><label for="iconSize">Tamanho do ícone</label><input id="iconSize" type="range" min="24" max="52" value="34"></div>
-            <div class="field"><label for="cornerRadius">Arredondamento</label><input id="cornerRadius" type="range" min="0" max="30" value="18"></div>
-          </div><div class="btn-row"><button class="btn btn-secondary full" id="saveAppearanceBtn" type="button">Salvar aparência</button></div>
+          <div class="panel-head"><div><h2>Temas</h2><p>Escolha um visual pronto para o widget.</p></div></div>
+          <div class="theme-grid" id="likeThemeGrid">
+            <button type="button" class="theme-choice" data-theme="pink"><span class="theme-preview pink"><i></i><b></b></span><strong>Rosa & branco</strong><small>O tema clássico</small></button>
+            <button type="button" class="theme-choice" data-theme="emerald"><span class="theme-preview emerald"><i></i><b></b></span><strong>Emerald</strong><small>Verde elegante</small></button>
+            <button type="button" class="theme-choice" data-theme="violet"><span class="theme-preview violet"><i></i><b></b></span><strong>Midnight</strong><small>Roxo noturno</small></button>
+            <button type="button" class="theme-choice" data-theme="ice"><span class="theme-preview ice"><i></i><b></b></span><strong>Ice</strong><small>Azul clean</small></button>
+          </div>
         </div>
         <div class="panel control-card">
           <div class="panel-head"><div><h2>Animação</h2><p>Escolha como o widget se movimenta durante a live.</p></div></div>
@@ -208,7 +214,7 @@
     const STORAGE_KEY = "likegoal_live_settings_v1";
     const DEFAULTS = {
       channelUrl:"", goalInterval:500, fontFamily:"Inter, sans-serif",
-      titleText:"DEIXE O LIKE!", iconColor:"#f51771", barColor:"#f51771", textColor:"#ffffff",
+      titleText:"DEIXE O LIKE!", theme:"pink", iconColor:"#f51771", barColor:"#f51771", textColor:"#ffffff",
       countSize:36, iconSize:48, cornerRadius:18, titleSize:13,
       likeAnimation:"pulse", titleAnimation:"pulse", celebrationEffect:"confetti", celebrationText:"META ALCANÇADA!", celebrationDuration:4
     };
@@ -245,13 +251,26 @@
         Object.keys(settings).forEach(key => { if ($(key)) $(key).value = settings[key]; });
         document.querySelectorAll(".icon-option").forEach(btn => btn.classList.toggle("active", btn.dataset.icon === settings.icon));
       }
-      applyAppearance();
+      if(settings.theme) selectLikeTheme(settings.theme); else applyAppearance();
     }
     function saveSettings() {
       if (!widgetMode) {
-        ["channelUrl","goalInterval","fontFamily","titleText","iconColor","barColor","textColor","countSize","iconSize","cornerRadius","titleSize","likeAnimation","titleAnimation","celebrationEffect","celebrationText","celebrationDuration"].forEach(key => { if ($(key)) settings[key] = $(key).type === "range" ? Number($(key).value) : $(key).value; });
+        ["channelUrl","goalInterval","fontFamily","titleText","iconColor","barColor","textColor","countSize","iconSize","cornerRadius","titleSize","likeAnimation","titleAnimation","celebrationEffect","celebrationText","celebrationDuration","theme"].forEach(key => { if ($(key)) settings[key] = $(key).type === "range" ? Number($(key).value) : $(key).value; });
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    }
+    const THEMES = {
+      pink:{iconColor:"#f51771",barColor:"#f51771",textColor:"#ffffff"},
+      emerald:{iconColor:"#35c982",barColor:"#35c982",textColor:"#ffffff"},
+      violet:{iconColor:"#a78bfa",barColor:"#a78bfa",textColor:"#ffffff"},
+      ice:{iconColor:"#55c7f3",barColor:"#55c7f3",textColor:"#ffffff"}
+    };
+    function selectLikeTheme(name) {
+      const key=THEMES[name]?name:"pink", theme=THEMES[key];
+      settings.theme=key; settings.iconColor=theme.iconColor; settings.barColor=theme.barColor; settings.textColor=theme.textColor;
+      document.querySelectorAll("#likeThemeGrid .theme-choice").forEach(b=>b.classList.toggle("active",b.dataset.theme===key));
+      applyAppearance();
+      if(!widgetMode) saveSettings();
     }
     function applyAppearance() {
       const root = document.documentElement;
@@ -468,9 +487,10 @@
       if ($("message")) message("Atualização pausada.");
     }
     function bindControls() {
-      const appearanceIds = ["fontFamily","titleText","iconColor","barColor","textColor","countSize","iconSize","cornerRadius","titleSize","likeAnimation","titleAnimation","celebrationEffect","celebrationText","celebrationDuration"];
+      const appearanceIds = ["likeAnimation","titleAnimation","celebrationEffect","celebrationText","celebrationDuration"];
       appearanceIds.forEach(id => {
-        $(id).addEventListener("input", () => {
+        const control=$(id); if(!control) return;
+        control.addEventListener("input", () => {
           settings[id] = $(id).type === "range" ? Number($(id).value) : $(id).value;
           applyAppearance();
           if (id === "countSize" || id === "iconSize" || id === "cornerRadius") {
@@ -478,7 +498,7 @@
           }
         });
       });
-      $("saveAppearanceBtn").addEventListener("click", () => { saveSettings(); message("Aparência salva neste navegador."); });
+      document.querySelectorAll("#likeThemeGrid .theme-choice").forEach(btn=>btn.addEventListener("click",()=>{selectLikeTheme(btn.dataset.theme);message("Tema aplicado e salvo.");}));
       $("goalInterval").addEventListener("input", () => {
         settings.goalInterval = Math.max(1, Math.floor(Number($("goalInterval").value) || 500));
         renderLikes(lastLikes);
